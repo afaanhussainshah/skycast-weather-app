@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyCast | Premium Weather Forecast</title>
+    <meta name="description" content="A beautiful, interactive weather forecasting dashboard using glassmorphism and real-time data.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-overlay"></div>
+    <main class="app-container">
+        <header>
+            <div class="logo">SkyCast</div>
+            <div class="search-box">
+                <input type="text" id="city-input" placeholder="Search City..." autocomplete="off">
+                <button id="search-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </button>
+            </div>
+            <div class="location-current">
+                <span id="current-location">Loading...</span>
+            </div>
+        </header>
+
+        <section id="weather-display" class="glass-container">
+            <div class="current-weather">
+                <div class="weather-info">
+                    <h1 id="temp">--°C</h1>
+                    <p id="condition">--</p>
+                    <div id="weather-details">
+                        <div class="detail-item">
+                            <span class="label">Humidity</span>
+                            <span id="humidity" class="value">--%</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">Wind Speed</span>
+                            <span id="wind-speed" class="value">-- km/h</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">Feels Like</span>
+                            <span id="feels-like" class="value">--°C</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="weather-icon-container">
+                    <img id="weather-icon" src="" alt="Weather" class="weather-icon hidden">
+                </div>
+            </div>
+        </section>
+
+        <section id="forecast-section" class="glass-container">
+            <h3>7-Day Forecast</h3>
+            <div id="forecast-grid" class="forecast-grid">
+                <!-- Forecast cards will be injected here -->
+            </div>
+        </section>
+    </main>
+
+    <div id="loader" class="loader-overlay hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
